@@ -1,0 +1,113 @@
+.guide-entry{font:700 14px "Yu Gothic",Meiryo,sans-serif;color:#254d41;border-bottom:1px solid #698279;padding:5px 0}
+.guide-entry:hover,.lesson a:hover,.chapters a:hover,.guide-strip a:hover{color:#924a25}
+.book{display:grid;grid-template-columns:205px minmax(0,1fr);gap:clamp(34px,6vw,78px);padding-top:42px;padding-bottom:58px}
+.book aside{align-self:start;position:sticky;top:28px}
+.book aside strong,.guide-strip strong{font-family:"Yu Mincho",serif;font-size:19px}
+.chapters{margin:16px 0 21px;border-top:2px solid #35594c}
+.chapters a,.guide-strip a{display:flex;align-items:center;gap:9px;line-height:1.65;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.01em;padding:13px 0;border-bottom:1px solid #bfcabe}
+.chapters b,.guide-strip b,.kicker{font:700 13px Georgia,serif;color:#946133;letter-spacing:.06em}
+.chapters a[aria-current]{background:#e7ecdf}
+.chapters a[aria-current] b{padding-left:7px}
+.to-list{font-size:13px;line-height:2.3}
+.book section[id],.lesson h2[id]{scroll-margin:24px}
+.lesson{min-width:0;font-size:16px;color:#213731;line-height:1.98}
+.lesson .kicker{margin:0;color:#805127;line-height:1.65}
+.lesson h1,.lesson .page-title{font:700 clamp(29px,3.6vw,42px)/1.45 "Yu Mincho","Noto Serif JP",serif;margin:9px 0 16px;color:#183b30;letter-spacing:.02em;border:0;padding:0}
+.lesson .lead{font-size:1.08em;line-height:1.95;margin:0 0 30px}
+.lesson h2{font-size:clamp(21px,2.25vw,26px);line-height:1.55;margin:42px 0 15px;border-top:2px solid #375a4e;padding-top:15px;text-wrap:pretty}
+.lesson h3{font-size:19px;line-height:1.6;border:none;padding:0;margin:26px 0 8px}
+.lesson h3 small{display:inline-block;font:600 12px/1.6 "Yu Gothic",Meiryo,sans-serif;background:#e9ecdf;color:#405847;padding:2px 7px;vertical-align:middle}
+.lesson a,.to-list a{color:#1a594a;text-decoration-color:#81a797;text-underline-offset:4px}
+.lesson table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.6;font-variant-numeric:tabular-nums}
+.lesson caption{text-align:left;font-size:14px;padding:8px 0;font-weight:bold;color:#536658}
+.lesson td,.lesson th{padding:11px 8px;text-align:center;border-bottom:1px solid #b6bfb1}
+.lesson th:first-child{text-align:left}
+.lesson thead{background:#295145;color:white}
+.lesson tbody tr:nth-of-type(2n){background:#efefe6}
+.lesson .source-note{background:#f2ecdf;border-left:3px solid #ac8055;padding:13px 17px;font-size:.92em}
+.lesson dt{font-weight:700;margin-top:16px;color:#254f41}
+.lesson dd{margin:3px 0 0 0}
+.lesson ol{padding-left:1.65em}
+.lesson li{padding-left:4px;margin:12px 0;border:none}
+.lesson li::marker{font-weight:bold;color:#88582a}
+.lesson li a{display:inline;height:auto;padding:0;text-decoration:underline}
+.lesson blockquote{margin:15px 0;padding:16px 20px;border-left:4px solid #547a68;background:#eaeee5;line-height:1.85}
+.lesson .links{display:grid;gap:0;margin:14px 0}
+.lesson .links a{padding:11px 0;border-bottom:1px solid #c5cdc0;text-decoration:none;font-size:.935em;line-height:1.6}
+.lesson .links a:after{content:"　→"}
+.lesson .links a[href^="https"]:after{content:none}
+.lesson .references h3:not(:first-child){border-top:1px solid #c5cdc0;padding-top:20px}
+.lesson .references p{margin:7px 0}
+.lesson .references>a{font-size:.93em}
+.lesson .try{margin:14px 0;padding:0 16px;font-size:.96em}
+.lesson summary{line-height:1.7;padding:13px 0;color:#264e41}
+.lesson details[open] summary{border-bottom:1px solid #becab8}
+.jump,.turn{display:flex;flex-wrap:wrap;gap:7px;letter-spacing:0}
+.jump a,.turn a{display:inline-block;padding:8px 12px;background:#e1e9de;text-decoration:none;font-weight:700}
+.turn{justify-content:space-between;margin-top:36px;border-top:1px solid #adbbac;padding-top:22px}
+.turn a:last-child{background:#254e40;color:#fff}
+.turn a:last-child:hover{background:#486857}
+.meter{display:flex;border-radius:3px;overflow:hidden;color:#fff;line-height:2.1;font-size:14px;text-align:center;font-weight:bold;background:#e1e2d9}
+.meter span{background:#274e42}
+.meter span:nth-child(2){background:#507263}
+.meter span:nth-child(3){background:#80542f}
+.meter span:nth-child(4){background:#435264}
+.plan p{font-size:.95em;margin:8px 0 21px}
+.guide-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid #bac5b8}
+.guide-strip a{border:0;padding:5px 0}
+.guide-strip a:hover{text-decoration:underline}
+.sample-title{padding:30px 0 24px;border-bottom:1px solid #bcc8bb}
+.sample-title h1{font:700 clamp(26px,4vw,40px)/1.5 "Yu Mincho",serif;margin:7px 0}
+.sample-title p{margin:2px 0;line-height:1.85}
+.chapter+.chapter{padding-top:48px}
+@media(max-width:940px){.guide-strip{display:grid;grid-template-columns:repeat(3,1fr)}.guide-strip strong{font-size:16px}}
+@media(max-width:770px){
+.book{display:block;padding-top:20px}
+.book aside{position:static;margin-bottom:25px}
+.book aside strong{font-size:16px}
+.chapters{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin:9px 0 3px}
+.chapters a{font-size:13px;padding:9px 0;gap:6px}
+.chapters a:last-child{grid-column:1/-1}.guide-strip a:last-child,.guide-strip strong{grid-column:1/-1}
+.to-list{margin:8px 0}
+.guide-strip{grid-template-columns:1fr 1fr;gap:4px 10px}
+.guide-strip a{font-size:13px;gap:5px;min-height:38px}
+.lesson{font-size:15.5px;line-height:1.92}
+.lesson .lead{font-size:1.02em}
+.lesson h2{margin-top:32px}
+.lesson td,.lesson th{padding:9px 3px;font-size:13px}
+.lesson blockquote{padding:12px 14px}
+.jump{gap:4px}.jump a{padding:8px 7px}
+.guide-entry{font-size:12px}
+}
+@media(max-width:370px){.guide-entry{font-size:11px}header a:first-child{font-size:14px}.chapters a,.guide-strip a{font-size:12px}.lesson td,.lesson th{font-size:12px}}
+@media print{.book{display:block;padding:0}.book aside,.jump,.turn{display:none}.chapter+.chapter{break-before:page}.lesson h2,.lesson h3{break-after:avoid}.lesson{font-size:11pt}.meter{print-color-adjust:exact}.lesson thead{color:#111;background:white}}
+
+.book .skeleton{border-left:3px solid #5e806a;background:#eef1e9;padding:13px 16px 17px;margin:14px 0}
+.skeleton small,.lesson .alloc{color:#704626;font-size:14px;font-weight:700}
+.draftline{margin-top:9px;white-space:pre-wrap}
+.skeleton .draftline:nth-child(2){font-weight:bold;color:#24473d;margin:2px 0}
+#templates section,#templates,#practice{scroll-margin-top:18px}
+#samplegrid{white-space:pre-wrap}
+#draftlab label{margin-top:14px;font-weight:bold;color:#254e40;font-size:15px}
+#draftlab select,#drafttext{width:100%;max-width:100%;background:#fffefa}
+#drafttext{font:16px/1.8 "Yu Gothic",Meiryo,sans-serif;padding:12px;resize:vertical;color:#192e2b;border:1px solid #8a9e8b;border-radius:4px;display:block}
+#draftstats{font-size:15px;font-weight:bold;margin:8px 0 12px;background:#e3ebdf;padding:10px}
+#draftlab .over{color:#902b12;background:#f9e7d7}
+.draftactions{display:flex;gap:9px;flex-wrap:wrap}
+.draftactions button,.lesson .useDraft{display:inline-block;border:1px solid #264e41;color:white;background:#264e41;border-radius:4px;padding:10px 12px;cursor:pointer;font:600 14px/1.6 "Yu Gothic",Meiryo,sans-serif;text-decoration:none}
+#draftreset{background:transparent;color:#264e41}
+.lesson .useDraft:hover,.draftactions button:hover{background:#3a6152;color:#fff}
+#draftlab .fine{color:#4f6259;font-size:13px}
+.manuscript{max-width:630px;margin:24px auto;container-type:inline-size;break-inside:avoid}
+.manuscript strong{display:block;font-size:14px;padding-bottom:6px}
+.manuscript>div{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));font-size:clamp(10px,3.4cqw,21px);height:4.6cqw;line-height:4.6cqw;text-align:center;background:#fffefa}
+.manuscript>div>*{border-right:1px solid #b2c1b5;border-bottom:1px solid #b2c1b5}
+.manuscript>div:first-of-type{border-top:1px solid #b2c1b5}
+.manuscript small{font:normal 2.25cqw/4.6cqw sans-serif;background:#e5ebe2;color:#3c594d}
+.manuscript i{background:repeating-linear-gradient(90deg,transparent 0 calc(4cqw - 1px),#b2c1b5 calc(4cqw - 1px) 4cqw)}
+.manuscript>div:nth-of-type(5n)>*{border-bottom-color:#6c8c79}
+.manuscript span{white-space:pre}
+@media(max-width:770px){.book .chapters a:last-child{grid-column:1/-1}.book .chapters a:nth-child(5){grid-column:1/-1}}
+@media(min-width:941px){.guide-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 15px}.guide-strip strong{grid-column:1/-1}}
+@media(max-width:500px){.lesson .useDraft{margin-bottom:8px}.skeleton .draftline{font-size:15px}}
+@media print{#draftlab>*:not(#draftsheets),.lesson .useDraft{display:none}.manuscript{width:135mm}.skeleton{break-inside:avoid}}
