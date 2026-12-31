@@ -22,6 +22,53 @@
     }
     return rows;
   }
+  // Match consecutive section numbers only. A paragraph can refer back to （１）.
+  function layout(essay) {
+    let next = 1;
+    const blocks = Array.from(essay.children, node => {
+      const text = node.textContent;
+      const match = text.normalize('NFKC').match(/^(?:\(([1-9])\)|([1-9])\s)/);
+      const heading = !!match && Number(match[1] || match[2]) === next;
+      const gap = heading && next > 1;
+      if (heading) next++;
+      if (gap) node.style.marginBlockStart = '1lh';
+      return {text, gap, fixed: heading || node.tagName === 'H3', lines: splitRows([text])};
+    });
+    function measure(parts) {
+      const rows = [];
+      let stranded = 0;
+      for (const part of parts) {
+        if (part.gap) {
+          rows.push([]);
+          if (rows.length % height === height-1) stranded++;
+        }
+        rows.push(...part.lines);
+      }
+      return {rows, penalty: Math.max(0,rows.length-limit*height)*height + stranded};
+    }
+    let best = measure(blocks);
+    // Keep a full blank row. Only join adjacent body paragraphs within a
+    // section when needed for the sheet limit or a heading on the last row.
+    while (best.penalty > 0) {
+      let choice;
+      for (let i = 1; i < blocks.length; i++) {
+        const a = blocks[i-1], b = blocks[i];
+        if (a.fixed || b.fixed) continue;
+        const text = a.text + b.text;
+        const merged = {text, lines: splitRows([text])};
+        if (merged.lines.length >= a.lines.length+b.lines.length) continue;
+        const test = measure([...blocks.slice(0,i-1),merged,...blocks.slice(i+1)]);
+        if (test.penalty < best.penalty && (!choice || test.penalty < choice.test.penalty ||
+            (test.penalty === choice.test.penalty && text.length < choice.merged.text.length))) {
+          choice = {i,merged,test};
+        }
+      }
+      if (!choice) break;
+      blocks.splice(choice.i-1,2,choice.merged);
+      best = choice.test;
+    }
+    return {rows: best.rows, spaced: next > 2};
+  }
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     node.className = cls;
@@ -59,7 +106,7 @@
     const alt = detail.querySelector('summary').textContent.match(/答案例\s*([A-Z])/);
     const label = subject + (alt ? '　答案 '+alt[1] : '');
     const parts = Array.from(essay.children, child => child.textContent);
-    const rows = splitRows(parts);
+    const {rows, spaced} = layout(essay);
     const count = Array.from(parts.join('')).length;
     const remaining = limit * height - rows.length;
     const toolbar = el('div','ap-tools');
@@ -87,7 +134,8 @@
     }
     views.append(paper,prose);
     toolbar.append(views,stats,print);
-    const note = el('p','ap-note','見出しと改行を含めた練習用の行割りです。半角も１字１マスで数え、句読点などが行頭に来ないようにしています。');
+    const note = el('p','ap-note',(spaced ? '設問の間は１行空け、空行も使用行数に含めています。' : '') +
+      '半角も１字１マスで数え、句読点などが行頭に来ないようにしています。');
     essay.before(toolbar);
     essay.after(stack,note);
     detail.classList.add('ap-loaded');
